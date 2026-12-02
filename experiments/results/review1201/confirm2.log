@@ -1,0 +1,28 @@
+load: cpu 15 36 37, commit 83
+20:22:07 world: 95773 items with text/features, 170 keys, 20003 (key, value) pairs
+20:22:33 grams: nnz 45013026
+20:22:34 [SKIP-A] test sets 900, units 7356, benchmarks 55, fresh-first skips 84557
+20:22:36   base: mean Brier per budget [0.2696 0.2124 0.1988 0.1841 0.1732 0.1607] (2s)
+20:22:42   cat: mean Brier per budget [0.2696 0.212  0.1982 0.183  0.1715 0.1585] (6s)
+20:24:28   ker: mean Brier per budget [0.2696 0.2116 0.1973 0.1815 0.1701 0.1574] (106s)
+20:26:15   comb: mean Brier per budget [0.2696 0.2112 0.1969 0.1808 0.169  0.156 ] (108s)
+20:26:15 done
+load: cpu 20 15 17, commit 83
+20:26:25 world: 95773 items with text/features, 170 keys, 20003 (key, value) pairs
+20:26:48 grams: nnz 45013026
+20:26:48 [SKIP-INV] test sets 600, units 3744, benchmarks 5, fresh-first skips 4272
+20:26:49   base: mean Brier per budget [0.2467 0.2029 0.2098 0.1901 0.1953 0.1816] (1s)
+20:26:51   cat: mean Brier per budget [0.2467 0.2035 0.2112 0.1892 0.1872 0.1756] (2s)
+20:28:25   ker: mean Brier per budget [0.2467 0.2039 0.2088 0.1869 0.1894 0.1742] (95s)
+20:29:58   comb: mean Brier per budget [0.2467 0.2045 0.2103 0.1862 0.1824 0.1694] (93s)
+20:29:58 done
+SKIP-A: units 7356, benchmarks 55, base ALC 0.1967
+   cat   ALC 0.1957 diff -0.0010 [-0.0018, -0.0003]  per budget +0.0000 -0.0004 -0.0006 -0.0011 -0.0018 -0.0022
+   ker   ALC 0.1948 diff -0.0019 [-0.0028, -0.0011]  per budget +0.0000 -0.0008 -0.0015 -0.0026 -0.0031 -0.0033
+   comb  ALC 0.1942 diff -0.0026 [-0.0037, -0.0015]  per budget +0.0000 -0.0012 -0.0019 -0.0032 -0.0042 -0.0047
+SKIP-INV: units 3744, benchmarks 5, base ALC 0.2025
+   cat   ALC 0.2004 diff -0.0020 [-0.0031, -0.0006]  per budget +0.0000 +0.0007 +0.0014 -0.0010 -0.0081 -0.0061
+   ker   ALC 0.1999 diff -0.0026 [-0.0088, +0.0004]  per budget +0.0000 +0.0010 -0.0011 -0.0032 -0.0059 -0.0075
+   comb  ALC 0.1983 diff -0.0042 [-0.0094, -0.0006]  per budget +0.0000 +0.0017 +0.0005 -0.0039 -0.0129 -0.0122
+gate: {'SKIP-A_combined_ci_below_0': True}
+CONFIRM2 finished 2026-12-02T04:29:58Z

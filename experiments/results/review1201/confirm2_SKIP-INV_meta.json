@@ -1,0 +1,13 @@
+{
+ "scenario": "SKIP-INV",
+ "n_testsets": 600,
+ "n_units": 3744,
+ "benchmarks": [
+  "bertaqa",
+  "cellverse",
+  "subjective_qa",
+  "tensortrust",
+  "workarena"
+ ],
+ "n_fresh_skips": 4272
+}

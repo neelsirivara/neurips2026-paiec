@@ -1,0 +1,35 @@
+{
+ "runs": 30,
+ "n_predictions": 42300,
+ "n_differ": 0,
+ "max_abs_diff": 0.0,
+ "identical_on_official_protocol": true,
+ "stale_cases": {
+  "harness_differs_31_labels": {
+   "submitted": {
+    "second_call": 0.6451409515229167,
+    "fresh": 0.7398473693122227,
+    "stale": true
+   },
+   "corrected": {
+    "second_call": 0.7398473693122227,
+    "fresh": 0.7398473693122227,
+    "stale": false
+   }
+  },
+  "unsampled_label_differs_200_labels": {
+   "submitted": {
+    "second_call": 0.5582584928187768,
+    "fresh": 0.6088694839295767,
+    "stale": true
+   },
+   "corrected": {
+    "second_call": 0.6088694839295767,
+    "fresh": 0.6088694839295767,
+    "stale": false
+   }
+  }
+ },
+ "corrected_never_stale": true,
+ "submitted_stale_in_both": true
+}

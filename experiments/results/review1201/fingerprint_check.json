@@ -1,0 +1,24 @@
+{
+ "zip_sha256": "d6d1c6a00e72b8aaf9e6628de6f03e50274a1d8f547883a0c0d70300aab969bf",
+ "cases": {
+  "harness_differs_31_labels": {
+   "fingerprints_equal": true,
+   "second_call_cached": 0.6451409515229167,
+   "second_call_fresh": 0.7398473693122227,
+   "stale": true
+  },
+  "unsampled_label_differs_200_labels": {
+   "fingerprints_equal": true,
+   "second_call_cached": 0.5582584928187768,
+   "second_call_fresh": 0.6088694839295767,
+   "stale": true,
+   "changed_index": 1
+  },
+  "appended_list": {
+   "fingerprints_equal": false,
+   "second_call_cached": 0.5075669676772385,
+   "second_call_fresh": 0.5075669676772385,
+   "stale": false
+  }
+ }
+}

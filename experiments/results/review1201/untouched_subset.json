@@ -1,0 +1,526 @@
+{
+ "note": "post hoc subset of the stored confirmation units; no simulation was run",
+ "diag_ceiling_n_bench": 46,
+ "diag_cheap_n_bench": 46,
+ "diag_sets_equal": true,
+ "diag_n_bench": 46,
+ "diag_in_inv": 26,
+ "diag_folds": {
+  "afrimedqa": 1,
+  "algotune": 1,
+  "alignment_faking": 4,
+  "appworld": 4,
+  "babilong": 2,
+  "benger": 0,
+  "brace": 4,
+  "bridging_gap": 3,
+  "ceval": 3,
+  "clasheval": 2,
+  "crow": 3,
+  "cruxeval": 3,
+  "dave": 3,
+  "devbench": 1,
+  "editbench": 3,
+  "engdesign": 2,
+  "erbench": 4,
+  "helm_thaiexam": 3,
+  "jailbreakbench": 2,
+  "kernelbench": 0,
+  "liveaopsbench": 0,
+  "llm_uncertainty_bench": 3,
+  "medhelm_med_mcqa": 4,
+  "medhelm_medbullets": 2,
+  "medhelm_medec": 0,
+  "medhelm_medhallu": 1,
+  "mj_bench": 3,
+  "mmlupro": 1,
+  "multi_swebench": 0,
+  "naturebench": 0,
+  "nyu_ctf_bench": 4,
+  "os_harm": 3,
+  "real_webagents": 2,
+  "researchcodebench": 2,
+  "risebench": 0,
+  "safeagentbench": 4,
+  "sgrades": 2,
+  "software_world_models": 0,
+  "statqa": 1,
+  "swebench_live": 4,
+  "tau2_bench": 1,
+  "visual_riddles": 1,
+  "visualwebarena": 2,
+  "vl_rewardbench": 0,
+  "wikihow_agent": 4,
+  "worldcentralbanks": 1
+ },
+ "scenarios": {
+  "INV": {
+   "n_bench": 20,
+   "n_units": 8252,
+   "bench_touched": [
+    "babilong",
+    "brace",
+    "clasheval",
+    "cruxeval",
+    "dave",
+    "editbench",
+    "engdesign",
+    "erbench",
+    "jailbreakbench",
+    "llm_uncertainty_bench",
+    "mj_bench",
+    "nyu_ctf_bench",
+    "os_harm",
+    "researchcodebench",
+    "swebench_live"
+   ],
+   "bench_untouched": [
+    "bertaqa",
+    "cellverse",
+    "subjective_qa",
+    "tensortrust",
+    "workarena"
+   ],
+   "full": {
+    "combined": {
+     "mean": -0.0035135587824066247,
+     "ci_lo": -0.005077032204891663,
+     "ci_hi": -0.002225288605963149,
+     "n_units": 8252,
+     "n_clusters": 20,
+     "significant": true
+    },
+    "category_only": {
+     "mean": -0.0018349384125366899,
+     "ci_lo": -0.002881022053120972,
+     "ci_hi": -0.0009235910930946798,
+     "n_units": 8252,
+     "n_clusters": 20,
+     "significant": true
+    },
+    "kernel_only": {
+     "mean": -0.0022437338699982106,
+     "ci_lo": -0.0038589785283523856,
+     "ci_hi": -0.0010434460719258825,
+     "n_units": 8252,
+     "n_clusters": 20,
+     "significant": true
+    }
+   },
+   "untouched": {
+    "combined": {
+     "mean": -0.004238098017147253,
+     "ci_lo": -0.009329912224754718,
+     "ci_hi": -0.0005598350754052391,
+     "n_units": 1199,
+     "n_clusters": 5,
+     "significant": true
+    },
+    "category_only": {
+     "mean": -0.0020507715584360017,
+     "ci_lo": -0.0032045404212412395,
+     "ci_hi": -0.00031986203433881225,
+     "n_units": 1199,
+     "n_clusters": 5,
+     "significant": true
+    },
+    "kernel_only": {
+     "mean": -0.0026239123624620603,
+     "ci_lo": -0.008521449158557508,
+     "ci_hi": 0.00018276599224523575,
+     "n_units": 1199,
+     "n_clusters": 5,
+     "significant": false
+    }
+   },
+   "touched": {
+    "combined": {
+     "mean": -0.0033903881397788055,
+     "ci_lo": -0.005136870878553745,
+     "ci_hi": -0.002053362559090806,
+     "n_units": 7053,
+     "n_clusters": 15,
+     "significant": true
+    },
+    "category_only": {
+     "mean": -0.0017982470837498933,
+     "ci_lo": -0.0031331894133584228,
+     "ci_hi": -0.0007591136921892382,
+     "n_units": 7053,
+     "n_clusters": 15,
+     "significant": true
+    },
+    "kernel_only": {
+     "mean": -0.002179104065310254,
+     "ci_lo": -0.0038934199879035692,
+     "ci_hi": -0.0008967194064589914,
+     "n_units": 7053,
+     "n_clusters": 15,
+     "significant": true
+    }
+   },
+   "n_bench_touched": 15,
+   "n_bench_untouched": 5,
+   "untouched_per_bench": {
+    "bertaqa": {
+     "mean": -0.0034830260818357523,
+     "n_units": 418
+    },
+    "cellverse": {
+     "mean": 0.0018890597003612581,
+     "n_units": 78
+    },
+    "subjective_qa": {
+     "mean": -0.002946594361672837,
+     "n_units": 229
+    },
+    "tensortrust": {
+     "mean": -0.00025170718863425345,
+     "n_units": 267
+    },
+    "workarena": {
+     "mean": -0.014642248061796929,
+     "n_units": 207
+    }
+   },
+   "untouched_leave_one_out_mean": {
+    "bertaqa": -0.00464222102477876,
+    "cellverse": -0.004664430133084509,
+    "subjective_qa": -0.004542999395604615,
+    "tensortrust": -0.005380121999135418,
+    "workarena": -0.002067070739685072
+   }
+  },
+  "A": {
+   "n_bench": 83,
+   "n_units": 7935,
+   "bench_touched": [
+    "alignment_faking",
+    "appworld",
+    "babilong",
+    "brace",
+    "bridging_gap",
+    "ceval",
+    "clasheval",
+    "crow",
+    "cruxeval",
+    "dave",
+    "editbench",
+    "engdesign",
+    "erbench",
+    "helm_thaiexam",
+    "jailbreakbench",
+    "llm_uncertainty_bench",
+    "medhelm_med_mcqa",
+    "medhelm_medbullets",
+    "mj_bench",
+    "nyu_ctf_bench",
+    "os_harm",
+    "real_webagents",
+    "researchcodebench",
+    "safeagentbench",
+    "sgrades",
+    "swebench_live",
+    "visualwebarena",
+    "wikihow_agent"
+   ],
+   "bench_untouched": [
+    "abstract_reason",
+    "aegis",
+    "agi_elo",
+    "ai2d_test",
+    "alpha_sql",
+    "beavertails",
+    "bertaqa",
+    "braveguard",
+    "causal_axioms",
+    "cellverse",
+    "cmmlu",
+    "critic_discernment_game",
+    "edu_circuit_hw",
+    "egoschema",
+    "emoji_attack",
+    "enginemt_qa",
+    "evouna",
+    "exploitgym",
+    "felm",
+    "fewshot_ttt_bbh",
+    "finegrain_t2i",
+    "healthadminbench",
+    "hle",
+    "kormedmcqa",
+    "legalbench",
+    "llms_lean_formalization",
+    "medhelm_ehr_sql",
+    "medhelm_head_qa",
+    "medhelm_med_qa",
+    "medhelm_medcalc_bench",
+    "medhelm_pubmed_qa",
+    "medhelm_race_based_med",
+    "mind2web",
+    "mmbench_v11",
+    "mmlu",
+    "monkey_power_laws",
+    "naep_llm_students",
+    "nester",
+    "openbiorq",
+    "perfcodebench",
+    "perumedqa",
+    "planbench",
+    "proofaug",
+    "prox",
+    "pxplore",
+    "robust_reasoning_benchmark",
+    "sketchjudge",
+    "subjective_qa",
+    "sugarcrepe",
+    "swe_together",
+    "swepolybench",
+    "tensortrust",
+    "visual_memory",
+    "workarena",
+    "workbench_revisited"
+   ],
+   "full": {
+    "combined": {
+     "mean": -0.002363139416315406,
+     "ci_lo": -0.003175585670030866,
+     "ci_hi": -0.00155115105833108,
+     "n_units": 7935,
+     "n_clusters": 83,
+     "significant": true
+    },
+    "category_only": {
+     "mean": -0.0009127026129615468,
+     "ci_lo": -0.0014149866609676656,
+     "ci_hi": -0.00042605295959020656,
+     "n_units": 7935,
+     "n_clusters": 83,
+     "significant": true
+    },
+    "kernel_only": {
+     "mean": -0.001800283588708277,
+     "ci_lo": -0.0024717385268830504,
+     "ci_hi": -0.001142276119184057,
+     "n_units": 7935,
+     "n_clusters": 83,
+     "significant": true
+    }
+   },
+   "untouched": {
+    "combined": {
+     "mean": -0.0024863814632436285,
+     "ci_lo": -0.0034584879030782876,
+     "ci_hi": -0.0015172494675996415,
+     "n_units": 4978,
+     "n_clusters": 55,
+     "significant": true
+    },
+    "category_only": {
+     "mean": -0.0008038714483884592,
+     "ci_lo": -0.0014311067471398805,
+     "ci_hi": -0.0002367531396445442,
+     "n_units": 4978,
+     "n_clusters": 55,
+     "significant": true
+    },
+    "kernel_only": {
+     "mean": -0.0020104193138238986,
+     "ci_lo": -0.0028641735559479103,
+     "ci_hi": -0.001190153777813997,
+     "n_units": 4978,
+     "n_clusters": 55,
+     "significant": true
+    }
+   },
+   "touched": {
+    "combined": {
+     "mean": -0.002155665994060184,
+     "ci_lo": -0.0035140784648263813,
+     "ci_hi": -0.000987715401206213,
+     "n_units": 2957,
+     "n_clusters": 28,
+     "significant": true
+    },
+    "category_only": {
+     "mean": -0.0010959158484180331,
+     "ci_lo": -0.0020606943563723354,
+     "ci_hi": -0.0003326086852239184,
+     "n_units": 2957,
+     "n_clusters": 28,
+     "significant": true
+    },
+    "kernel_only": {
+     "mean": -0.001446527876964764,
+     "ci_lo": -0.00242121750278068,
+     "ci_hi": -0.0005211197579590443,
+     "n_units": 2957,
+     "n_clusters": 28,
+     "significant": true
+    }
+   },
+   "n_bench_touched": 28,
+   "n_bench_untouched": 55
+  },
+  "SPARSE": {
+   "n_bench": 20,
+   "n_units": 8029,
+   "bench_touched": [
+    "babilong",
+    "brace",
+    "clasheval",
+    "cruxeval",
+    "dave",
+    "editbench",
+    "engdesign",
+    "erbench",
+    "jailbreakbench",
+    "llm_uncertainty_bench",
+    "mj_bench",
+    "nyu_ctf_bench",
+    "os_harm",
+    "researchcodebench",
+    "swebench_live"
+   ],
+   "bench_untouched": [
+    "bertaqa",
+    "cellverse",
+    "subjective_qa",
+    "tensortrust",
+    "workarena"
+   ],
+   "full": {
+    "combined": {
+     "mean": -0.0021072546656662385,
+     "ci_lo": -0.003486842641937578,
+     "ci_hi": -0.0008636324735781893,
+     "n_units": 8029,
+     "n_clusters": 20,
+     "significant": true
+    }
+   },
+   "untouched": {
+    "combined": {
+     "mean": -0.002386336632290196,
+     "ci_lo": -0.0053058163596663675,
+     "ci_hi": 4.744086421509511e-05,
+     "n_units": 1647,
+     "n_clusters": 5,
+     "significant": false
+    }
+   },
+   "touched": {
+    "combined": {
+     "mean": -0.002035232102358552,
+     "ci_lo": -0.0035895613003416,
+     "ci_hi": -0.0006279775011399046,
+     "n_units": 6382,
+     "n_clusters": 15,
+     "significant": true
+    }
+   },
+   "n_bench_touched": 15,
+   "n_bench_untouched": 5,
+   "untouched_per_bench": {
+    "bertaqa": {
+     "mean": -0.0031587491961488673,
+     "n_units": 393
+    },
+    "cellverse": {
+     "mean": 0.0018831253844740186,
+     "n_units": 241
+    },
+    "subjective_qa": {
+     "mean": -0.0008660168481422631,
+     "n_units": 305
+    },
+    "tensortrust": {
+     "mean": -0.000801239794403591,
+     "n_units": 386
+    },
+    "workarena": {
+     "mean": -0.007979278005063694,
+     "n_units": 322
+    }
+   },
+   "untouched_leave_one_out_mean": {
+    "bertaqa": -0.0021442647522292245,
+    "cellverse": -0.0031181576465435217,
+    "subjective_qa": -0.002731863855960181,
+    "tensortrust": -0.0028715447047915677,
+    "workarena": -0.0010271463515105228
+   }
+  }
+ },
+ "untouched_inv_item_response_counts": {
+  "bertaqa": {
+   "n_items": 1111,
+   "max_rows_per_item": 4,
+   "median_rows_per_item": 1.0,
+   "n_items_ge5": 0
+  },
+  "cellverse": {
+   "n_items": 200,
+   "max_rows_per_item": 1,
+   "median_rows_per_item": 1.0,
+   "n_items_ge5": 0
+  },
+  "subjective_qa": {
+   "n_items": 685,
+   "max_rows_per_item": 2,
+   "median_rows_per_item": 1.0,
+   "n_items_ge5": 0
+  },
+  "tensortrust": {
+   "n_items": 596,
+   "max_rows_per_item": 2,
+   "median_rows_per_item": 1.0,
+   "n_items_ge5": 0
+  },
+  "workarena": {
+   "n_items": 361,
+   "max_rows_per_item": 4,
+   "median_rows_per_item": 1.0,
+   "n_items_ge5": 0
+  }
+ },
+ "checks": [
+  {
+   "check": "INV: exploratory arms on the same units and base as the confirmation",
+   "ok": true
+  },
+  {
+   "check": "INV: every unit benchmark is in folds 2-4",
+   "ok": true
+  },
+  {
+   "check": "INV: full-set combined contrast reproduces confirm.json",
+   "ok": true
+  },
+  {
+   "check": "A: exploratory arms on the same units and base as the confirmation",
+   "ok": true
+  },
+  {
+   "check": "A: every unit benchmark is in folds 2-4",
+   "ok": true
+  },
+  {
+   "check": "A: full-set combined contrast reproduces confirm.json",
+   "ok": true
+  },
+  {
+   "check": "SPARSE: every unit benchmark is in folds 2-4",
+   "ok": true
+  },
+  {
+   "check": "SPARSE: full-set combined contrast reproduces confirm.json",
+   "ok": true
+  },
+  {
+   "check": "every untouched INV benchmark has fewer than 30 items with >= 5 release rows (the diagnostics' filter)",
+   "ok": true
+  }
+ ],
+ "all_checks_ok": true
+}

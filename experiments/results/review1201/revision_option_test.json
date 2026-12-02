@@ -1,0 +1,41 @@
+{
+ "checks": [
+  {
+   "check": "default revision is the report's",
+   "ok": true
+  },
+  {
+   "check": "'head' selects the current head",
+   "ok": true
+  },
+  {
+   "check": "a short hash is accepted",
+   "ok": true
+  },
+  {
+   "check": "a malformed revision is rejected",
+   "ok": true
+  },
+  {
+   "check": "list_tables pins every listing call to the requested revision",
+   "ok": true
+  },
+  {
+   "check": "with 'head' the listing uses the head and records its sha",
+   "ok": true
+  },
+  {
+   "check": "download refuses a plan for a different revision",
+   "ok": true
+  },
+  {
+   "check": "nothing was created besides plan.json before the refusal",
+   "ok": true
+  },
+  {
+   "check": "the argument parser defines --revision",
+   "ok": true
+  }
+ ],
+ "all_ok": true
+}

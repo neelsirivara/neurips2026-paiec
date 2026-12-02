@@ -1,0 +1,119 @@
+{
+ "zip": "submission/candidates/w2_f05s1_k1q2.zip",
+ "zip_sha256": "d6d1c6a00e72b8aaf9e6628de6f03e50274a1d8f547883a0c0d70300aab969bf",
+ "model_py_sha256": "b3625ff5d58dc0df661277c9931df91218c12162389172596ce1dea86fb90c44",
+ "n_cases": 400,
+ "labels_per_case": 31,
+ "variants": {
+  "code": {
+   "switch": {},
+   "max_abs_diff": 3.3306690738754696e-16,
+   "mean_abs_diff": 3.146788385421928e-17,
+   "max_abs_diff_new_items": 2.220446049250313e-16,
+   "max_abs_diff_exact_items": 3.3306690738754696e-16
+  },
+  "den_K2 (reviewer's reading)": {
+   "switch": {
+    "den_power": 2
+   },
+   "max_abs_diff": 0.030953041122852354,
+   "mean_abs_diff": 0.006102391806817244,
+   "max_abs_diff_new_items": 0.030953041122852354,
+   "max_abs_diff_exact_items": 0.02983946447253316
+  },
+  "no cos cap/skip": {
+   "switch": {
+    "cos_cap_and_skip": false
+   },
+   "max_abs_diff": 3.3306690738754696e-16,
+   "mean_abs_diff": 3.146788385421928e-17,
+   "max_abs_diff_new_items": 2.220446049250313e-16,
+   "max_abs_diff_exact_items": 3.3306690738754696e-16
+  },
+  "raw tf": {
+   "switch": {
+    "tf": "raw"
+   },
+   "max_abs_diff": 0.021484241613841937,
+   "mean_abs_diff": 0.0027029662590427523,
+   "max_abs_diff_new_items": 0.021484241613841937,
+   "max_abs_diff_exact_items": 0.018795624998032612
+  },
+  "plain idf log(m/df)": {
+   "switch": {
+    "idf": "plain"
+   },
+   "max_abs_diff": 0.0440737953358471,
+   "mean_abs_diff": 0.01035130653165069,
+   "max_abs_diff_new_items": 0.03276883639704531,
+   "max_abs_diff_exact_items": 0.0440737953358471
+  },
+  "no text normalisation": {
+   "switch": {
+    "text_norm": false
+   },
+   "max_abs_diff": 0.0004989272779754028,
+   "mean_abs_diff": 6.575563212892141e-06,
+   "max_abs_diff_new_items": 0.000291106125853674,
+   "max_abs_diff_exact_items": 0.0004989272779754028
+  },
+  "residuals on the probit-integrated scale": {
+   "switch": {
+    "resid_scale": "marginal"
+   },
+   "max_abs_diff": 0.0123526960813794,
+   "mean_abs_diff": 0.0032633043868155864,
+   "max_abs_diff_new_items": 0.0123526960813794,
+   "max_abs_diff_exact_items": 0.009554632141194008
+  },
+  "plain exact-item effect": {
+   "switch": {
+    "exact_item": "plain"
+   },
+   "max_abs_diff": 0.10313954689834998,
+   "mean_abs_diff": 0.015958663283998288,
+   "max_abs_diff_new_items": 2.220446049250313e-16,
+   "max_abs_diff_exact_items": 0.10313954689834998
+  },
+  "no clipping": {
+   "switch": {
+    "clip_before_kernel": false
+   },
+   "max_abs_diff": 3.3306690738754696e-16,
+   "mean_abs_diff": 3.146788385421928e-17,
+   "max_abs_diff_new_items": 2.220446049250313e-16,
+   "max_abs_diff_exact_items": 3.3306690738754696e-16
+  },
+  "backfitting to 500 sweeps": {
+   "switch": {
+    "sweeps": 500
+   },
+   "max_abs_diff": 0.000307793867963424,
+   "mean_abs_diff": 3.566375888286306e-05,
+   "max_abs_diff_new_items": 0.000307793867963424,
+   "max_abs_diff_exact_items": 0.00015438101550152572
+  }
+ },
+ "n_cases_exact_item": 207,
+ "example_largest_den_K2": {
+  "case": 299,
+  "model_predict": 0.5740315176827422,
+  "reader_code_switches": 0.5740315176827422,
+  "reader_den_K2": 0.6049845588055945
+ },
+ "code_lines": {
+  "kernel_K": {
+   "text": "s = min(s, 1.0) ** q",
+   "line": 1397
+  },
+  "kernel_num": {
+   "text": "num += s * g",
+   "line": 1398
+  },
+  "kernel_den": {
+   "text": "den += s * h",
+   "line": 1399
+  }
+ },
+ "aligned_reproduces_model": true
+}

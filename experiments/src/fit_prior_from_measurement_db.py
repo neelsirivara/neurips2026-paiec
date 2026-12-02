@@ -45,6 +45,7 @@ import json
 import math
 import os
 import random
+import re
 import shutil
 import sys
 import time
@@ -73,6 +74,7 @@ import model  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 PUBLIC_DATA_REPO = "aims-foundations/measurement-db"
+DEFAULT_REVISION = "54074453da7b9911be0f48e4c560be547bc84d21"   # the revision every result of the report used
 CORPUS_SCOPE = "paec-public-training"
 TABLES = ("benchmarks", "subjects", "items", "responses")
 CORE_TABLES = ("benchmarks", "subjects", "responses")
@@ -110,17 +112,31 @@ def _explain_gate(exc: Exception) -> None:
         f"https://huggingface.co/datasets/{PUBLIC_DATA_REPO} (gated = auto: acceptance is immediate).")
 
 
-def list_tables(api) -> tuple[str, dict]:
-    """Return (revision sha, {dir: {table: bytes}}) for every <dir>/formatted_tables/*.parquet."""
-    info = api.dataset_info(PUBLIC_DATA_REPO)
-    root = list(api.list_repo_tree(PUBLIC_DATA_REPO, repo_type="dataset", recursive=False))
+def resolve_revision(arg) -> str | None:
+    """--revision: a commit hash (default: the report's revision), or 'head' for the dataset's current head (None)."""
+    if arg is None:
+        return DEFAULT_REVISION
+    a = str(arg).strip()
+    if a.lower() in ("head", "main", "latest"):
+        return None
+    if not re.fullmatch(r"[0-9a-f]{7,40}", a):
+        raise SystemExit(f"--revision must be a commit hash (7-40 lowercase hex characters) or 'head', not {a!r}")
+    return a
+
+
+def list_tables(api, revision: str | None = None) -> tuple[str, dict]:
+    """Return (revision sha, {dir: {table: bytes}}) for every <dir>/formatted_tables/*.parquet at ``revision``
+    (None: the current head)."""
+    info = api.dataset_info(PUBLIC_DATA_REPO, revision=revision)
+    rev = info.sha
+    root = list(api.list_repo_tree(PUBLIC_DATA_REPO, repo_type="dataset", recursive=False, revision=rev))
     dirs = sorted(e.path for e in root if type(e).__name__ == "RepoFolder")
 
     def one(d):
         out = {}
         try:
             for e in api.list_repo_tree(PUBLIC_DATA_REPO, path_in_repo=f"{d}/formatted_tables",
-                                        repo_type="dataset", recursive=False):
+                                        repo_type="dataset", recursive=False, revision=rev):
                 if type(e).__name__ == "RepoFile" and e.path.endswith(".parquet"):
                     out[e.path.rsplit("/", 1)[-1][:-8]] = int(e.size or 0)
         except Exception:
@@ -159,7 +175,7 @@ def cmd_plan(args) -> dict:
     api = _api()
     log(f"Listing {PUBLIC_DATA_REPO} ...")
     try:
-        revision, tables = list_tables(api)
+        revision, tables = list_tables(api, resolve_revision(getattr(args, "revision", None)))
     except Exception as exc:
         _explain_gate(exc)
         raise SystemExit(2)
@@ -251,11 +267,15 @@ def cmd_download(args, plan: dict | None = None) -> None:
         plan = json.loads((payload / "plan.json").read_text(encoding="utf-8"))
     if not plan["within_cap"]:
         raise SystemExit("plan exceeds the size cap; nothing downloaded")
+    wanted = resolve_revision(getattr(args, "revision", None))
+    if wanted is not None and not plan["revision"].startswith(wanted):
+        raise SystemExit(f"plan.json was made for revision {plan['revision']}, not the requested {wanted}; re-run plan "
+                         "with the same --revision")
     cache = payload / "hf_cache"
     data = payload / "data"
     data.mkdir(parents=True, exist_ok=True)
     revision = plan["revision"]
-    want = ["benchmarks"] + list(plan["tables_to_download"])
+    want =["benchmarks"] + list(plan["tables_to_download"])
     files = []
 
     def one(d):
@@ -956,6 +976,9 @@ def main() -> None:
     ap.add_argument("command", choices=["plan", "download", "fit", "testbeds", "all", "dry-run"])
     ap.add_argument("--payload", default=str(HERE.parents[3] / "_downloads" / "measurement_db_payload"),
                     help="directory for the downloaded tables (kept outside the repository)")
+    ap.add_argument("--revision", default=None,
+                    help=f"dataset commit for plan/download (default {DEFAULT_REVISION}, the report's revision; "
+                         "'head' for the current head)")
     ap.add_argument("--max-gb", type=float, default=30.0)
     ap.add_argument("--skip-items", action="store_true", help="do not download items.parquet (item coefficients stay hand-set)")
     ap.add_argument("--out", default=None)

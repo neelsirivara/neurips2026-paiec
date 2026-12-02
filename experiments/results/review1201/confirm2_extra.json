@@ -1,0 +1,59 @@
+{
+ "SKIP-INV": {
+  "per_bench": {
+   "bertaqa": {
+    "mean": -0.00341961160075872,
+    "n_units": 1306
+   },
+   "cellverse": {
+    "mean": 0.00162329945132383,
+    "n_units": 188
+   },
+   "subjective_qa": {
+    "mean": -0.0014402736559016676,
+    "n_units": 830
+   },
+   "tensortrust": {
+    "mean": -0.0006783379746353111,
+    "n_units": 717
+   },
+   "workarena": {
+    "mean": -0.013867236686186843,
+    "n_units": 703
+   }
+  },
+  "loo_min": -0.004990065073845307,
+  "loo_max": -0.0019212850759466986,
+  "top": "workarena",
+  "top_mean": -0.013867236686186843,
+  "top_units": 703,
+  "n_units": 3744,
+  "n_bench_negative": 4,
+  "n_bench": 5,
+  "kernel_minus_categories": {
+   "mean": -0.0005753033413675019,
+   "ci_lo": -0.007488053059763465,
+   "ci_hi": 0.002772228918080114,
+   "n_units": 3744,
+   "n_clusters": 5
+  }
+ },
+ "SKIP-A": {
+  "per_bench": null,
+  "loo_min": -0.0026812360306661272,
+  "loo_max": -0.00221084028921084,
+  "top": "perfcodebench",
+  "top_mean": -0.015510987150068658,
+  "top_units": 201,
+  "n_units": 7356,
+  "n_bench_negative": 43,
+  "n_bench": 55,
+  "kernel_minus_categories": {
+   "mean": -0.0009345122849570777,
+   "ci_lo": -0.00184436699951257,
+   "ci_hi": 1.6798077201446222e-05,
+   "n_units": 7356,
+   "n_clusters": 55
+  }
+ }
+}
